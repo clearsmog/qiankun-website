@@ -109,7 +109,7 @@ A renewable asset is paid the price in the hours it produces, not the baseload a
   <EScatter :points="d.meritQ3_2026" x-name="Residual load" y-name="Price" color-name="Gas-plant cost" x-unit=" GW" y-unit=" €/MWh" color-unit=" €/MWh" />
 </VizPanel>
 
-An hourly regression of price on residual load and the gas plant's short-run cost explains **66–77% of German price variance** in every year from 2023 to 2026. Each extra gigawatt of residual load adds about €3/MWh in Germany and €4.7–6.5/MWh in Spain.
+An hourly regression of price on residual load and the gas plant's short-run cost explains **66–77% of German price variance** in every year from 2023 to 2026. Each extra gigawatt of residual load adds about €3/MWh in Germany and €4.7–6.6/MWh in Spain.
 
 ## Hedging a solar asset with baseload futures
 
@@ -153,14 +153,14 @@ A notional 100 MW German solar plant, producing on the national solar profile, s
 <VizPanel
   badge="Clean spark spread · Germany"
   title="Average clean spark spread by hour of day"
-  subtitle="Power price minus a standard gas plant's fuel and carbon cost (49.13% efficiency, 0.202 tCO₂/MWh). Solar has pushed midday deep into loss (2025 at 13:00: −€57/MWh); the margin now sits in the morning and evening ramps (2025 at 19:00: +€33/MWh)."
+  subtitle="Power price minus a standard gas plant's fuel and carbon cost (49.13% efficiency, 0.184 tCO₂/MWh). Solar has pushed midday deep into loss (2025 at 13:00: −€55/MWh); the margin now sits in the morning and evening ramps (2025 at 19:00: +€35/MWh)."
   source="Energy-Charts; TTF front month; EUA proxy; own calculation"
   as-of="2023 vs 2025, CET"
 >
   <ELine :labels="hours" :series="cssSeries" :smooth="false" :symbols="false" y-name="€/MWh" />
 </VizPanel>
 
-**Averages mislead here.** The German spread is negative on a baseload average and even on the conventional 08:00–20:00 weekday peak block, yet it was positive in **37% of 2025 hours**, averaging +€28/MWh in those hours. A gas plant, a battery or a hedging desk that prices against block averages misreads the asset; the hourly shape is the trade.
+**Averages mislead here.** The German spread is negative on a baseload average and even on the conventional 08:00–20:00 weekday peak block, yet it was positive in **42% of 2025 hours**, averaging +€28/MWh in those hours. A gas plant, a battery or a hedging desk that prices against block averages misreads the asset; the hourly shape is the trade.
 
 ## Results table
 
@@ -178,7 +178,7 @@ A notional 100 MW German solar plant, producing on the national solar profile, s
 ## Method
 
 - **Capture rate** = generation-weighted average price ÷ time-weighted (baseload) price, per market and period.
-- **Gas-plant cost** (short-run marginal cost) = (TTF + 0.202 × EUA) ÷ 0.4913, the standard clean-spark-spread convention; **clean spark spread** = power price − that cost.
+- **Gas-plant cost** (short-run marginal cost) = (TTF + 0.184 × EUA) ÷ 0.4913, the standard clean-spark-spread convention; **clean spark spread** = power price − that cost.
 - **Merit-order regression**: hourly OLS of price on gas-plant cost and residual load, by market and year, with Newey-West (HAC, 24-lag) standard errors.
 - All three markets are grouped by CET delivery time; 15-minute data is averaged to hourly.
 
