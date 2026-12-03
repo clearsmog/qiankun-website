@@ -35,13 +35,15 @@ const ladderSeries = (ccy) => [
 const scatter = r.predicted.map((p, i) => [k(p), k(r.revalued[i]), Math.abs(k(r.unexplained[i]))])
 const unexplainedSeries = [{ name: 'Unexplained', color: BLUE, data: r.unexplained.map(k) }]
 const causeSubs = {
-  'Rate convexity': 'swaptions, and swaps on the largest rate moves',
+  'Rate gamma': 'gamma and convexity: swaptions, and swaps on the largest rate moves',
   'FX gamma': 'FX options',
   'Rates-FX cross': "the day's GBP P&L translated at the new spot",
-  'Curve basis': 'rolled curve vs the curve its par quotes rebuild',
+  'Re-bootstrap': 'rolled curve vs the curve its par quotes rebuild',
   'Remaining': 'third-order terms on FX options',
 }
-const causeItems = r.causes.map((c, i) => ({ label: c.label === 'Left after the four causes' ? 'Remaining' : c.label, value: k(c.value), sub: causeSubs[c.label === 'Left after the four causes' ? 'Remaining' : c.label], color: i === r.causes.length - 1 ? 'muted' : BLUE }))
+// chart axis labels are 110px wide: the JSON's long cause names get a short form here
+const SHORT = { 'Rate gamma and convexity': 'Rate gamma', 'Re-bootstrap difference': 'Re-bootstrap', 'Outside the split': 'Remaining' }
+const causeItems = r.causes.map((c, i) => ({ label: SHORT[c.label] ?? c.label, value: k(c.value), sub: causeSubs[SHORT[c.label] ?? c.label], color: i === r.causes.length - 1 ? 'muted' : BLUE }))
 const PRODUCT = { SWPTN: 'Swaptions', FXOPT: 'FX options', OIS: 'OIS swaps', FXFWD: 'FX forward' }
 const byCause = [...r.byCause].sort((a, b) => b.tradeDays - a.tradeDays)
 const LINE = { 'carry (revalued)': 'Carry (revalued)', 'vols': 'Vols (synthetic, static)', 'new trades (day-one value)': 'New trades, day-one value', 'total': 'Total' }
@@ -98,7 +100,7 @@ On 15 October GBP swap quotes fell by up to 5bp, USD by up to 9bp, and GBP/USD f
   </tbody>
 </table>
 
-Every swap, forward and cross-currency swap was explained to within 1,000 USD. Two USD swaptions were not (+4,768 and −3,653). Applying all the quote moves together, instead of one at a time, shows that rate convexity is 98% and 99.8% of those two amounts: a first-order ladder cannot see an option's delta changing as rates move.
+Every swap, forward and cross-currency swap was explained to within 1,000 USD. Two USD swaptions were not (+4,768 and −3,653). Applying all the quote moves together, instead of one at a time, shows that rate gamma is 98% and 99.8% of those two amounts: a first-order ladder cannot see an option's delta changing as rates move.
 
 ## The same check over 38 business days
 
@@ -122,7 +124,7 @@ Every swap, forward and cross-currency swap was explained to within 1,000 USD. T
   <EGroupBar :categories="r.dates" :series="unexplainedSeries" unit="k" y-name="USD" :value-labels="false" :height="300" />
 </VizPanel>
 
-The window was chosen because no coupon, delivery or expiry falls in it, so no cash leaves the book. A new trade's day-one value is left out of both columns: it is mostly premium, and the model does not carry premium cash.
+The window was chosen because no coupon, delivery or expiry falls in it, so no cash leaves the book. A new trade's day-one value is left out of both columns. For the two swaptions it is premium, which the model does not carry as cash. The FX forward and the five swaps were struck away from the model's forward and par rates, so they start with a value too.
 
 ## Where the misses came from
 
@@ -177,7 +179,7 @@ The same curves and pricers drive a second run, modelled on a third-party valuat
 - **Pricers**: OIS with realised compounding for the current period; Bachelier swaptions; cross-currency swaps with notional exchanges; FX forwards by covered interest parity; Garman-Kohlhagen FX options off a vanna-volga smile.
 - **Delta ladder**: each par quote +1bp, curve bootstrapped again, book revalued.
 - **Daily explain**: the risk is measured on the prior close's curves rolled one day, so roll-down sits in carry and the quote moves are the market's own.
-- **Measured causes**: rate convexity (all quote moves together, less the linear sum); FX gamma (the spot move alone, less the delta term); rates-FX cross (the rest of the revalued spot step); curve basis (rolled curve against its re-bootstrap).
+- **Measured causes**: rate gamma and convexity (all quote moves together, less the linear sum); FX gamma (the spot move alone, less the delta term); rates-FX cross (the rest of the revalued spot step); re-bootstrap difference (rolled curve against its re-bootstrap).
 
 ## Honest boundaries
 
