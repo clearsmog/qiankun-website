@@ -117,14 +117,14 @@ Every swap, forward and cross-currency swap was explained to within 1,000 USD. T
 <VizPanel
   badge="Replay · 38 days"
   title="Daily unexplained P&L"
-  subtitle="USD thousands, whole book. The largest miss, 6.5k on 23 September, came on the largest move of the window: GBP 5-year +15bp, USD 5-year +16bp, GBP/USD −0.7%."
+  subtitle="USD thousands, whole book. The largest miss, 6.6k on 23 September, came on the largest move of the window: GBP 5-year +15bp, USD 5-year +16bp, GBP/USD −0.7%."
   source="Own calculation"
   as-of="20 Aug – 15 Oct 2026"
 >
   <EGroupBar :categories="r.dates" :series="unexplainedSeries" unit="k" y-name="USD" :value-labels="false" :height="300" />
 </VizPanel>
 
-The window was chosen because no coupon, delivery or expiry falls in it, so no cash leaves the book. A new trade's day-one value is left out of both columns. For the two swaptions it is premium, which the model does not carry as cash. The FX forward and the five swaps were struck away from the model's forward and par rates, so they start with a value too.
+The window was chosen because no coupon, delivery or expiry falls in it, so no cash leaves the book. A new trade's day-one value is left out of both columns. For the two swaptions it is premium, which the model does not carry as cash. The swaps and the FX forward are booked at the model's par and forward rates, so theirs is rounding, at most 709 USD on a day.
 
 ## Where the misses came from
 
@@ -191,7 +191,7 @@ The same curves and pricers drive a second run, modelled on a third-party valuat
 
 ## Stack
 
-Python · pandas · NumPy · SciPy · QuantLib (reference valuation only) · openpyxl · Excel VBA · pytest (35 tests) · uv
+Python · pandas · NumPy · SciPy · QuantLib (reference valuation only) · openpyxl · Excel VBA · pytest (39 tests) · uv
 
 ## Competencies
 
